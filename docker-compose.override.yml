@@ -1,0 +1,6 @@
+services:
+  app:
+    build: .
+    pull_policy: never
+  init:
+    pull_policy: never

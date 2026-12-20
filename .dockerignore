@@ -1,0 +1,11 @@
+*
+!package*.json
+!api/
+!web/
+web/.next/
+web/out/
+web/*.tsbuildinfo
+web/next-env.d.ts
+!scripts/
+!0*.sql
+!tests/

@@ -1,0 +1,33 @@
+{
+  "name": "branchline",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build": "tsc -p api && next build web --webpack",
+    "start": "node dist/main.js",
+    "test": "node --test tests/*.test.cjs",
+    "initdb": "node scripts/init-db.cjs"
+  },
+  "dependencies": {
+    "@nestjs/common": "^11.2.14",
+    "@nestjs/core": "^11.2.14",
+    "@nestjs/platform-express": "^11.2.14",
+    "mssql": "^12.8.9",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2"
+  },
+  "devDependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@types/mssql": "^12.3.2",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "lucide-react": "^1.94.0",
+    "next": "^16.5.3",
+    "playwright-core": "^1.66.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^5.9.3"
+  }
+}
