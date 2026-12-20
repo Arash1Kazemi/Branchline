@@ -1,6 +1,6 @@
 # Publish the isolated demo
 
-The local Compose stack was tested. Registry publishing, server resources, DNS and HTTPS still need verification on your host. Use an x86-64 Linux host with Docker Compose and enough memory for SQL Server. Check the Microsoft license terms for your intended use. The project assumes the reverse proxy runs on the host.
+The [public demo](https://advanceddatabase.auraapps.org/) runs the full application and SQL Server on an x86-64 Ubuntu host with Docker Compose. Its release image was transferred over SSH. The optional GitHub Container Registry publishing path below has not been tested. Check available memory and the Microsoft license terms for your intended use. The project assumes the reverse proxy runs on the host.
 
 | Service | Image | Network and data |
 | --- | --- | --- |

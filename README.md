@@ -1,5 +1,7 @@
 # Branchline
 
+[Open the live demo](https://advanceddatabase.auraapps.org/) · [Check service health](https://advanceddatabase.auraapps.org/health)
+
 Explore the SQL Server database behind a code hosting service. Follow a merge, compare branches, inspect the issue linked to a change and see why a pull request passes or fails.
 
 ![Commit graph and selected file changes](docs/graph.png)
