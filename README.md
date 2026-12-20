@@ -10,8 +10,8 @@ Explore the SQL Server database behind a code hosting service. Follow a merge, c
 
 1. Open [the local demo](http://127.0.0.1:14310). Select **Merge telemetry into main**. Both parents are clickable. Select **View SQL** to inspect a file change query.
 2. **Compare** main and fix/thrust. The fix is two commits ahead and six behind. Switch the comparison to feature/telemetry. It is zero ahead because that branch already merged.
-3. Open **Pull requests**. Bob's change has an older approval. Under **Simulate approval**, choose Dave. The latest commit now qualifies. Change **Merge as** from Alice to Erin and the merge is blocked again.
-4. Open **Access**. Dave inherits write permission from Core. Erin has a direct triage grant. Switch repositories with the top selector to see how grants and visible history change.
+3. Open **Pull requests**. Kian's change has an older approval. Under **Simulate approval**, choose Reza. The latest commit now qualifies. Change **Merge as** from Sara to Mina and the merge is blocked again.
+4. Open **Access**. Reza inherits write permission from Core. Mina has a direct triage grant. Switch repositories with the top selector to see how grants and visible history change.
 
 ![A blocked merge preview](docs/reviews.png)
 
@@ -34,7 +34,7 @@ For a fresh copy, run each command in order.
 | `docker compose up -d --wait app` | Starts the app on 127.0.0.1 at APP_PORT, default 14310. |
 | `docker compose ps` | Both services show healthy. SQL has no host port. |
 
-After source changes, repeat the build, init and app commands. Rerunning init refreshes 07 and 09 only and regrants procedure access. It does not reseed or reset the database. Keep credentials paired with the original volume. Editing a password in .env alone does not change it inside SQL Server.
+After source changes, repeat the build, init and app commands. Rerunning init also updates older demo profiles, refreshes 07 and 09 and regrants procedure access. It does not reseed or reset the database. Keep credentials paired with the original volume. Editing a password in .env alone does not change it inside SQL Server.
 
 ## Verify
 
@@ -42,10 +42,10 @@ From the same folder, `npm.cmd ci` installs the locked development dependencies.
 
 ## What changed
 
-The original SQL files 00–06 and 99 were left intact. The original course PDF describes the earlier version. Setup substitutes the isolated database name in memory. It never runs 99_reset.sql.
+The original schema and procedures are unchanged. The seed uses fictional Persian names written in Latin letters. The original course PDF describes the earlier version. Setup substitutes the isolated database name in memory. It never runs 99_reset.sql.
 
 - [07_review_gate.sql](07_review_gate.sql) uses ROW_NUMBER to take the most recent decisive review from each eligible reviewer on the current head.
-- [08_demo_history.sql](08_demo_history.sql) adds a merge, divergent work and file statistics to acme/rocket.
+- [08_demo_history.sql](08_demo_history.sql) adds a merge, divergent work and file statistics to pars/rocket.
 - [09_explorer.sql](09_explorer.sql) uses SQL Server JSON output so graph, access and comparison results have one consistent shape.
 - [NestJS API](api/main.ts) uses parameterized mssql procedure calls and a restricted login.
 - [Next.js and React](web/app) draw SVG edges from actual parent IDs. The browser receives a static application and loads current database results through the API.

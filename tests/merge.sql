@@ -2,9 +2,9 @@ USE BranchlineDemo;
 SET NOCOUNT ON;
 SET XACT_ABORT ON;
 DECLARE @pr bigint=(SELECT issue_id FROM hosting.pull_requests WHERE head_ref_name='feature/login'),
-        @alice bigint=(SELECT id FROM hosting.accounts WHERE login='alice'),
-        @dave bigint=(SELECT id FROM hosting.accounts WHERE login='dave'),
-        @carol bigint=(SELECT id FROM hosting.accounts WHERE login='carol'),
+        @sara bigint=(SELECT id FROM hosting.accounts WHERE login='sara'),
+        @reza bigint=(SELECT id FROM hosting.accounts WHERE login='reza'),
+        @nika bigint=(SELECT id FROM hosting.accounts WHERE login='nika'),
         @head bigint, @base bigint, @net bigint, @merged bigint;
 SELECT @head=p.head_commit_id, @base=r.commit_id, @net=p.network_id
 FROM hosting.pull_requests p JOIN hosting.refs r ON r.repo_id=p.base_repo_id AND r.name=p.base_ref_name
@@ -16,7 +16,7 @@ IF ISNULL(HAS_PERMS_BY_NAME('hosting.issues','OBJECT','SELECT'),0)=1
    OR ISNULL(HAS_PERMS_BY_NAME('hosting.explore','OBJECT','EXECUTE'),0)=0
     THROW 51000,'Unexpected reader permissions',1;
 REVERT;
-EXEC sys.sp_set_session_context N'user_id', @alice;
+EXEC sys.sp_set_session_context N'user_id', @sara;
 BEGIN TRY
     BEGIN TRANSACTION;
     EXEC hosting.merge_pull_request @pr,'merge',@head,@base,@merged OUTPUT;
@@ -28,12 +28,12 @@ BEGIN CATCH
 END CATCH;
 BEGIN TRANSACTION;
 INSERT hosting.pull_request_reviews(pr_id,network_id,reviewer_id,commit_id,state)
-VALUES (@pr,@net,@carol,@head,'approved'),(@pr,@net,@dave,@head,'changes_requested');
-IF NOT EXISTS(SELECT 1 FROM hosting.merge_gate_problems(@pr,@alice,0) WHERE problem LIKE '%requested changes%')
+VALUES (@pr,@net,@nika,@head,'approved'),(@pr,@net,@reza,@head,'changes_requested');
+IF NOT EXISTS(SELECT 1 FROM hosting.merge_gate_problems(@pr,@sara,0) WHERE problem LIKE '%requested changes%')
     THROW 51000,'Changes request did not block',1;
 INSERT hosting.pull_request_reviews(pr_id,network_id,reviewer_id,commit_id,state)
-VALUES (@pr,@net,@dave,@head,'approved'),(@pr,@net,@dave,@head,'commented');
-IF EXISTS(SELECT 1 FROM hosting.merge_gate_problems(@pr,@alice,0))
+VALUES (@pr,@net,@reza,@head,'approved'),(@pr,@net,@reza,@head,'commented');
+IF EXISTS(SELECT 1 FROM hosting.merge_gate_problems(@pr,@sara,0))
     THROW 51000,'Latest approval did not replace previous decision',1;
 EXEC hosting.merge_pull_request @pr,'merge',@head,@base,@merged OUTPUT;
 IF NOT EXISTS(SELECT 1 FROM hosting.issues WHERE id=@pr AND close_reason='merged')

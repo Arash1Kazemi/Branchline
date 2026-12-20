@@ -1,15 +1,15 @@
 USE GitHosting;
 GO
--- Extend only the isolated teaching dataset. Keep Bob's original pull request open.
+-- Extend only the isolated teaching dataset. Keep Kian's original pull request open.
 SET XACT_ABORT ON;
 BEGIN TRANSACTION;
-DECLARE @repo bigint, @net bigint, @alice bigint, @carol bigint, @dave bigint;
+DECLARE @repo bigint, @net bigint, @sara bigint, @nika bigint, @reza bigint;
 SELECT @repo=r.id, @net=r.network_id FROM hosting.repositories r
-JOIN hosting.accounts a ON a.id=r.owner_id WHERE a.login='acme' AND r.name='rocket';
-SELECT @alice=id FROM hosting.accounts WHERE login='alice';
-SELECT @dave=id FROM hosting.accounts WHERE login='dave';
-SELECT @carol=id FROM hosting.accounts WHERE login='carol';
-EXEC sys.sp_set_session_context N'user_id', @alice;
+JOIN hosting.accounts a ON a.id=r.owner_id WHERE a.login='pars' AND r.name='rocket';
+SELECT @sara=id FROM hosting.accounts WHERE login='sara';
+SELECT @reza=id FROM hosting.accounts WHERE login='reza';
+SELECT @nika=id FROM hosting.accounts WHERE login='nika';
+EXEC sys.sp_set_session_context N'user_id', @sara;
 DECLARE @base bigint=(SELECT commit_id FROM hosting.refs WHERE repo_id=@repo AND name='main'),
         @prev bigint, @id bigint, @sha char(40), @parents varchar(90), @time datetime2(3);
 IF NOT EXISTS (SELECT 1 FROM hosting.commits WHERE id=@base AND sha=hosting.sha_of('c10'))
@@ -17,15 +17,15 @@ IF NOT EXISTS (SELECT 1 FROM hosting.commits WHERE id=@base AND sha=hosting.sha_
 DECLARE @history TABLE (n int PRIMARY KEY, label varchar(5), parent varchar(5), second_parent varchar(5),
     actor bigint, hours_ago int, msg nvarchar(120), branch varchar(40), cid bigint);
 INSERT @history VALUES
- (1,'c16','c10',NULL,@alice,180,'Extract simulation parameters','main',NULL),
- (2,'c17','c16',NULL,@carol,145,'Add telemetry event buffer',NULL,NULL),
- (3,'c18','c16',NULL,@dave,122,'Validate engine inputs',NULL,NULL),
- (4,'c19','c17',NULL,@carol,96,'Stream telemetry samples',NULL,NULL),
- (5,'c20','c18',NULL,@dave,72,'Handle zero thrust at startup','fix/thrust',NULL),
- (6,'c21','c16',NULL,@alice,49,'Document launch parameters','main',NULL),
- (7,'c22','c19',NULL,@carol,32,'Add telemetry integration tests','feature/telemetry',NULL),
- (8,'c23','c21','c22',@alice,16,'Merge telemetry into main','main',NULL),
- (9,'c24','c23',NULL,@alice,2,'Improve engine startup checks','main',NULL);
+ (1,'c16','c10',NULL,@sara,180,'Extract simulation parameters','main',NULL),
+ (2,'c17','c16',NULL,@nika,145,'Add telemetry event buffer',NULL,NULL),
+ (3,'c18','c16',NULL,@reza,122,'Validate engine inputs',NULL,NULL),
+ (4,'c19','c17',NULL,@nika,96,'Stream telemetry samples',NULL,NULL),
+ (5,'c20','c18',NULL,@reza,72,'Handle zero thrust at startup','fix/thrust',NULL),
+ (6,'c21','c16',NULL,@sara,49,'Document launch parameters','main',NULL),
+ (7,'c22','c19',NULL,@nika,32,'Add telemetry integration tests','feature/telemetry',NULL),
+ (8,'c23','c21','c22',@sara,16,'Merge telemetry into main','main',NULL),
+ (9,'c24','c23',NULL,@sara,2,'Improve engine startup checks','main',NULL);
 DECLARE @n int=1, @actor bigint, @branch varchar(40), @msg nvarchar(120), @author nvarchar(100), @email nvarchar(200);
 WHILE @n<=9
 BEGIN

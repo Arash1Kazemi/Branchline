@@ -6,14 +6,14 @@ export function Avatar({ name }: { name: string }) {
   const key = name.toLowerCase().split(' ')[0];
   const [bg, hair, skin, shirt] = (
     {
-      alice: ['#ffd8b5', '#723c31', '#ffbd88', '#ca5141'],
-      carol: ['#d7caff', '#302b46', '#ffd4af', '#6951bf'],
-      bob: ['#b8e3ff', '#a25836', '#ffcea7', '#2877b7'],
-      dave: ['#b4ece2', '#36272d', '#b87552', '#177868'],
-      erin: ['#ffcfe3', '#ab5225', '#ffdbb3', '#ae427a'],
+      sara: ['#ffd8b5', '#723c31', '#ffbd88', '#ca5141'],
+      nika: ['#d7caff', '#302b46', '#ffd4af', '#6951bf'],
+      kian: ['#b8e3ff', '#a25836', '#ffcea7', '#2877b7'],
+      reza: ['#b4ece2', '#36272d', '#b87552', '#177868'],
+      mina: ['#ffcfe3', '#ab5225', '#ffdbb3', '#ae427a'],
     } as Record<string, string[]>
   )[key] || ['#d4e4ff', '#414958', '#e9a87d', '#516889'];
-  const long = ['alice', 'carol', 'erin'].includes(key);
+  const long = ['sara', 'nika', 'mina'].includes(key);
   return (
     <svg viewBox="0 0 16 16" shapeRendering="crispEdges" aria-hidden className="avatar">
       <path fill={bg} d="M0 0h16v16H0z" />
@@ -22,8 +22,8 @@ export function Avatar({ name }: { name: string }) {
       <path fill={skin} d="M5 5h6v1h1v2h1v2h-1v1h-2v1H9v1H7v-1H6v-1H4v-1H3V8h1V6h1z" />
       <path fill={hair} d={long ? 'M4 4h7v1H8v1H6v1H4zM10 5h2v2h-1V6h-1z' : 'M4 4h8v2h-2V5H8v1H4z'} />
       <path fill="#292636" d="M5 7h1v2H5zm5 0h1v2h-1zM7 10h2v1H7z" />
-      {key === 'dave' && <path fill={hair} d="M4 9h1v1h1v1h4v-1h1V9h1v3h-2v1H6v-1H4z" />}
-      {key === 'carol' && <path fill="#ff977f" d="M3 5h2v1H3z" />}
+      {key === 'reza' && <path fill={hair} d="M4 9h1v1h1v1h4v-1h1V9h1v3h-2v1H6v-1H4z" />}
+      {key === 'nika' && <path fill="#ff977f" d="M3 5h2v1H3z" />}
     </svg>
   );
 }

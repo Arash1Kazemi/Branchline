@@ -35,7 +35,9 @@ async function init() {
     }
     const db = await new sql.ConnectionPool({ ...config, database }).connect();
     try {
-      if (!found) {
+      if (found) {
+        await runFile(db, 'scripts/rename-demo.sql');
+      } else {
         for (const file of [
           '01_tables.sql',
           '02_functions.sql',

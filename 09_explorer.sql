@@ -13,14 +13,15 @@ BEGIN
          FROM hosting.repositories r JOIN hosting.accounts a ON a.id=r.owner_id ORDER BY r.id FOR JSON PATH), N'[]')) AS repos,
         JSON_QUERY(ISNULL((SELECT f.name, f.kind, c.sha FROM hosting.refs f JOIN hosting.commits c ON c.id=f.commit_id
          WHERE f.repo_id=@repo ORDER BY IIF(f.name='main',0,1), f.kind, f.name FOR JSON PATH), N'[]')) AS refs,
-        JSON_QUERY(ISNULL((SELECT c.sha, c.message, c.author_name AS author, c.committed_at AS [date],
+        JSON_QUERY(ISNULL((SELECT c.sha, c.message, COALESCE(NULLIF(author.display_name,N''),c.author_name) AS author, c.committed_at AS [date],
             JSON_QUERY(ISNULL((SELECT p.sha FROM hosting.commit_parents cp JOIN hosting.commits p ON p.id=cp.parent_id
              WHERE cp.commit_id=c.id ORDER BY cp.position FOR JSON PATH), N'[]')) AS parents,
             JSON_QUERY(ISNULL((SELECT f.change_type AS kind, p.path, old.path AS oldPath, f.additions, f.deletions
              FROM hosting.file_changes f JOIN hosting.paths p ON p.id=f.path_id
              LEFT JOIN hosting.paths old ON old.id=f.old_path_id
              WHERE f.commit_id=c.id ORDER BY p.path FOR JSON PATH), N'[]')) AS files
-         FROM hosting.commits c WHERE c.network_id=@net AND EXISTS (
+         FROM hosting.commits c LEFT JOIN hosting.users author ON author.id=c.author_user_id
+         WHERE c.network_id=@net AND EXISTS (
             SELECT 1 FROM hosting.refs f CROSS APPLY hosting.ancestors(f.commit_id) d
             WHERE f.repo_id=@repo AND d.id=c.id)
          ORDER BY c.committed_at DESC,c.id DESC FOR JSON PATH), N'[]')) AS commits,

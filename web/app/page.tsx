@@ -254,8 +254,8 @@ export default function Home() {
             Try the merge rules
           </h3>
           <p>
-            Bob pushed another commit after Carol’s approval. Open pull request #3 and preview a fresh
-            approval from Dave. Then change the merger to Erin to see why permissions matter.
+            Kian pushed another commit after Nika’s approval. Open pull request #3 and preview a fresh
+            approval from Reza. Then change the merger to Mina to see why permissions matter.
           </p>
           <p>
             This demo is read-only. You can try different choices without changing anyone else’s view.

@@ -24,7 +24,7 @@ All routes use GET. The samples below assume the default port.
 | [/health](http://127.0.0.1:14310/health) | App can connect and execute the explorer |
 | [/api/repos/1](http://127.0.0.1:14310/api/repos/1) | Repository selector, refs, reachable history, issues, reviews and access |
 | [/api/repos/1/compare?base=main&head=fix%2Fthrust](http://127.0.0.1:14310/api/repos/1/compare?base=main&head=fix%2Fthrust) | Shared ancestor and commits unique to each branch, with a count for the base |
-| [/api/repos/1/pulls/3/preview?merger=alice&approval=dave](http://127.0.0.1:14310/api/repos/1/pulls/3/preview?merger=alice&approval=dave) | Blocking reasons. An empty array indicates the gate passes. Omit approval to use existing reviews. |
+| [/api/repos/1/pulls/3/preview?merger=sara&approval=reza](http://127.0.0.1:14310/api/repos/1/pulls/3/preview?merger=sara&approval=reza) | Blocking reasons. An empty array indicates the gate passes. Omit approval to use existing reviews. |
 
 Invalid parameter shapes return 400, missing samples return 404, and database failures return 503. SQL Server emits empty arrays for collections with no rows. The explorer reads the entire small fixture in one request. A larger installation would need pagination.
 
