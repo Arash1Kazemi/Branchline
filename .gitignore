@@ -1,0 +1,19 @@
+node_modules/
+.next/
+out/
+dist/
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
+web/next-env.d.ts
+*.log
+*.rar
+*.zip
+.local/
+/AGENTS.md
+/docs/handoff.md
+/docs/decisions/
+/docs/server-setup.md
+/SQL-Server codes.pdf
+/REPORT-FA.md
