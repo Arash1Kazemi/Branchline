@@ -10,6 +10,7 @@ The browser loads Next.js static assets from NestJS. React requests JSON over th
 | 07_review_gate.sql | Shared decision function and original gate wrapper |
 | 08_demo_history.sql | Nine sample commits with a telemetry merge and a divergent thrust fix |
 | 09_explorer.sql | Three stored procedures that return curated JSON |
+| 10_views.sql | Two views that list repositories and open pull requests |
 | api/main.ts | NestJS endpoints, SQL connection and static file host |
 | web/app | Next.js layout, React views, graph drawing and responsive styles |
 | scripts | Generate local secrets, install SQL, verify and publish an image |

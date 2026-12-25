@@ -8,4 +8,5 @@ web/*.tsbuildinfo
 web/next-env.d.ts
 !scripts/
 !0*.sql
+!10_views.sql
 !tests/

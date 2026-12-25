@@ -52,6 +52,7 @@ async function init() {
       await runFile(db, '07_review_gate.sql');
       if (!found) await runFile(db, '08_demo_history.sql');
       await runFile(db, '09_explorer.sql');
+      await runFile(db, '10_views.sql');
       if (!found) {
         await master.request().input('password', sql.NVarChar(128), password).query(`
         DECLARE @cmd nvarchar(500)=N'CREATE LOGIN branchline_reader WITH PASSWORD='+QUOTENAME(@password,'''');

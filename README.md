@@ -34,7 +34,7 @@ For a fresh copy, run each command in order.
 | `docker compose up -d --wait app` | Starts the app on 127.0.0.1 at APP_PORT, default 14310. |
 | `docker compose ps` | Both services show healthy. SQL has no host port. |
 
-After source changes, repeat the build, init and app commands. Rerunning init also updates older demo profiles, refreshes 07 and 09 and regrants procedure access. It does not reseed or reset the database. Keep credentials paired with the original volume. Editing a password in .env alone does not change it inside SQL Server.
+After source changes, repeat the build, init and app commands. Rerunning init also updates older demo profiles, refreshes 07, 09 and 10 and regrants procedure access. It does not reseed or reset the database. Keep credentials paired with the original volume. Editing a password in .env alone does not change it inside SQL Server.
 
 ## Verify
 
@@ -47,6 +47,7 @@ The original schema and procedures are unchanged. The seed uses fictional Persia
 - [07_review_gate.sql](07_review_gate.sql) uses ROW_NUMBER to take the most recent decisive review from each eligible reviewer on the current head.
 - [08_demo_history.sql](08_demo_history.sql) adds a merge, divergent work and file statistics to pars/rocket.
 - [09_explorer.sql](09_explorer.sql) uses SQL Server JSON output so graph, access and comparison results have one consistent shape.
+- [10_views.sql](10_views.sql) adds two views: every repository with its owner, and open pull requests with their approvals on the latest commit.
 - [NestJS API](api/main.ts) uses parameterized mssql procedure calls and a restricted login.
 - [Next.js and React](web/app) draw SVG edges from actual parent IDs. The browser receives a static application and loads current database results through the API.
 
