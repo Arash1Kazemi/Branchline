@@ -34,8 +34,7 @@ fs.mkdirSync('.local', { recursive: true });
     await wait('Behind the commit');
     await page.keyboard.press('Escape');
     await click('Back to selected commit');
-    await click('Project guide');
-    await click('Explore pull request #3');
+    await click('Pull requests');
     await wait('Merge blocked');
     await select('Simulate approval', 'reza');
     await wait('Ready to merge');
@@ -79,7 +78,7 @@ fs.mkdirSync('.local', { recursive: true });
     await wait('Root commit');
     assert.deepEqual(errors, []);
     console.log(
-      'PASS Chrome: five viewport sizes, history, merge parents, SQL, guide, approval, role, access, issues, comparison, filters and all four repositories.',
+      'PASS Chrome: five viewport sizes, history, merge parents, SQL, approval, role, access, issues, comparison, filters and all four repositories.',
     );
   } finally {
     await browser.close();

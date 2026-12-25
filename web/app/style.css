@@ -117,7 +117,6 @@ h3 {
 h2 svg,
 .stats svg,
 .controls svg,
-.guide svg,
 nav svg,
 footer svg,
 .fields svg,
@@ -170,15 +169,6 @@ footer svg,
   background: #4addac;
   box-shadow: 0 0 0 4px #4addac15;
 }
-.guide {
-  font-weight: 520;
-  font-size: 13px;
-  border: 1px solid #454959;
-  background: #262a3b;
-  border-radius: 8px;
-  padding: 9px 14px;
-}
-.guide:hover,
 .top .choice:hover {
   background: #383d53;
 }
@@ -860,9 +850,6 @@ pre {
     font-size: 14px;
     gap: 6px;
   }
-  .guide {
-    margin-left: auto;
-  }
   .heading {
     align-items: flex-start;
     flex-direction: column;
@@ -895,7 +882,6 @@ pre {
 @media (max-width: 580px) {
   .top .choice > svg:first-of-type,
   .top .choice .lucide-lock-keyhole,
-  .guide span,
   .section > code,
   .when,
   kbd {
@@ -903,17 +889,6 @@ pre {
   }
   .top .wrap {
     gap: 7px;
-  }
-  .guide {
-    height: 44px;
-    width: 44px;
-    padding: 0;
-    border: 0;
-    background: transparent;
-  }
-  .guide svg {
-    height: 20px;
-    width: 20px;
   }
   .top .choice {
     font-size: 13px;

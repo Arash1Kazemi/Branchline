@@ -1,12 +1,10 @@
 'use client';
 import { useState } from 'react';
 import {
-  BookOpen,
   BookMarked,
   CircleDot,
   Database,
   GitBranch,
-  GitFork,
   GitGraph,
   GitPullRequest,
   LockKeyhole,
@@ -21,7 +19,7 @@ import {
 } from 'lucide-react';
 import { useApi, ago, short, lanes, type Snapshot, type Issue, type Person } from './data';
 import { Graph, Compare } from './graph';
-import { Avatar, Choice, Modal, Pill } from './widgets';
+import { Avatar, Choice, Pill } from './widgets';
 
 const tabs = ['Commit graph', 'Branches', 'Issues', 'Pull requests', 'Access'];
 const icons = [GitGraph, GitBranch, CircleDot, GitPullRequest, Users];
@@ -71,10 +69,6 @@ export default function Home() {
             <i />
             SQL Server
           </span>
-          <button className="guide" aria-label="Project guide" onClick={() => setModal('guide')}>
-            <BookOpen />
-            <span>Project guide</span>
-          </button>
         </div>
       </header>
       {data && current ? (
@@ -208,9 +202,6 @@ export default function Home() {
                 <Database />
                 SQL Server · Demo data
               </span>
-              <button className="link" onClick={() => setModal('guide')}>
-                How this works <ChevronRight />
-              </button>
             </footer>
           </main>
         </>
@@ -232,44 +223,6 @@ export default function Home() {
       )}
       {modal === 'compare' && branches.length > 1 && (
         <Compare repo={repo} branches={branches} close={() => setModal('')} open={(b) => go(0, b)} />
-      )}
-      {modal === 'guide' && (
-        <Modal title="Project guide" close={() => setModal('')}>
-          <h3>How does a code host decide what can merge?</h3>
-          <p>
-            Branchline is an interactive SQL Server project. Next.js displays repository history and
-            NestJS calls stored procedures in a separate sample database. Every identity and repository
-            here is fictional, including private forks.
-          </p>
-          <h3>
-            <GitFork />
-            Follow the history
-          </h3>
-          <p>
-            Each dot represents a commit. Follow a line to its parent, select a merge to see both
-            parents, or compare two branches to find their shared ancestor.
-          </p>
-          <h3>
-            <GitPullRequest />
-            Try the merge rules
-          </h3>
-          <p>
-            Kian pushed another commit after Nika’s approval. Open pull request #3 and preview a fresh
-            approval from Reza. Then change the merger to Mina to see why permissions matter.
-          </p>
-          <p>
-            This demo is read-only. You can try different choices without changing anyone else’s view.
-          </p>
-          <button
-            className="primary"
-            onClick={() => {
-              setRepo(1);
-              go(3);
-            }}
-          >
-            Explore pull request #3 <ChevronRight />
-          </button>
-        </Modal>
       )}
     </>
   );
